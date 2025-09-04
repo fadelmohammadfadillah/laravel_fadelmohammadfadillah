@@ -1,0 +1,29 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        User::factory()->create([
+            'name' => 'Admin Aplikasi',
+            'username' => 'admin',
+            'password' => 'admin',
+        ]);
+
+        $path = database_path('seeders/data.sql');
+        $sql = file_get_contents($path);
+
+        // Jalankan SQL di database
+        DB::unprepared($sql);
+    }
+}

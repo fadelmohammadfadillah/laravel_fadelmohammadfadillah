@@ -42,6 +42,13 @@ php artisan migrate --seed
 php artisan serve
 ```
 
+## 🪪 Credential yang dapat digunakan
+
+```
+username: admin
+password: admin
+```
+
 ---
 
 ## 🧩 Fitur Utama
